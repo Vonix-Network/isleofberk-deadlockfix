@@ -83,7 +83,7 @@ jobs:
             [[ "$jar" == *"-${tag}.jar" ]]
             unzip -p "$jar" META-INF/mods.toml | grep -q "version=\"${tag}\""
           fi
-          sha256sum "$jar" | tee SHA256SUMS
+          (cd build/libs && sha256sum "$(basename "$jar")") | tee SHA256SUMS
 
       - name: Publish GitHub release
         if: startsWith(github.ref, 'refs/tags/')
