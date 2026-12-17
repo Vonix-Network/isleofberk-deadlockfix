@@ -74,21 +74,6 @@ processResources {
     filesMatching('META-INF/mods.toml') {
         expand replaceProperties
     }
-    doLast {
-        fileTree(destinationDir).matching { include 'META-INF/mods.toml' }.each { resource ->
-            def content = resource.getText('UTF-8')
-            content += '''
-
-[[dependencies.isleofberkdeadlockfix]]
-modId="iobvariantloader"
-mandatory=false
-versionRange="[2.6.4,)"
-ordering="AFTER"
-side="BOTH"
-'''
-            resource.setText(content, 'UTF-8')
-        }
-    }
 }
 
 jar {

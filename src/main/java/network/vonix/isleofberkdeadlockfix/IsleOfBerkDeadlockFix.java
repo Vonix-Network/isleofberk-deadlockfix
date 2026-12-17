@@ -11,7 +11,7 @@ public class IsleOfBerkDeadlockFix {
 
     public IsleOfBerkDeadlockFix() {
         boolean variantLoader = ModList.get().isLoaded("iobvariantloader");
-        LOGGER.info("[IoB-DeadlockFix] Isle of Berk core guard registered (ADragonBase.isWaterBelow worldgen deadlock).");
+        LOGGER.info("[IoB-DeadlockFix] Isle of Berk dragon target/living-update guards and Skrill retaliation guard registered.");
         if (variantLoader) {
             LOGGER.info("[IoB-DeadlockFix] IoB Variant Loader detected; ownerless AltFollowGoal guard active (null-owner LookControl/ navigation crash).");
         } else {

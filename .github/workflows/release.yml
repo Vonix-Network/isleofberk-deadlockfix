@@ -59,7 +59,16 @@ jobs:
           unzip -Z1 "$jar" | grep -q '^isleofberkdeadlockfix.variant.mixins.json$'
           unzip -Z1 "$jar" | grep -q 'isleofberkdeadlockfix.refmap.json'
           unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/ADragonBaseMixin.class'
+          unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/ADragonBaseTargetInvoker.class'
+          unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/DragonFeedTamingGoalMixin.class'
+          unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/ForgeHooksMixin.class'
+          unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/MobTargetAccessor.class'
+          unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/SkrillRetaliationGuardMixin.class'
+          unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/SkrillRetaliationState.class'
           unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/AltFollowGoalMixin.class'
+          unzip -Z1 "$jar" | grep -q '^isleofberkdeadlockfix.mixins.json$'
+          unzip -p "$jar" isleofberkdeadlockfix.mixins.json | grep -q 'SkrillRetaliationGuardMixin'
+          ! unzip -p "$jar" network/vonix/isleofberkdeadlockfix/mixin/ADragonBaseMixin.class | strings | grep -q 'isWaterBelow'
           ! unzip -Z1 "$jar" | grep -E '(^|/)(com/GACMD|nordmods|software/bernie)' >/dev/null
           manifest_configs="$(unzip -p "$jar" META-INF/MANIFEST.MF | tr -d '\r' | awk '
             /^MixinConfigs:/ { sub(/^MixinConfigs:[[:space:]]*/, ""); value=$0; next }
@@ -74,7 +83,7 @@ jobs:
             [[ "$jar" == *"-${tag}.jar" ]]
             unzip -p "$jar" META-INF/mods.toml | grep -q "version=\"${tag}\""
           fi
-          sha256sum "$jar" | tee artifact.sha256
+          sha256sum "$jar" | tee SHA256SUMS
 
       - name: Publish GitHub release
         if: startsWith(github.ref, 'refs/tags/')
@@ -83,5 +92,5 @@ jobs:
           prerelease: false
           files: |
             build/libs/*.jar
-            artifact.sha256
+            SHA256SUMS
           generate_release_notes: true
