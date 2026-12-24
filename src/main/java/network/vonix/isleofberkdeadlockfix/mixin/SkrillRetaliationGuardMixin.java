@@ -2,6 +2,7 @@ package network.vonix.isleofberkdeadlockfix.mixin;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import network.vonix.isleofberkdeadlockfix.state.SkrillRetaliationState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;

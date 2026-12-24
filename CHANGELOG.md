@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.6] - 2026-12-24
+
+### Fixed
+
+- **Skrill retaliation guard crash (`IllegalClassLoadError`)**: the helper
+  `SkrillRetaliationState` sat inside the `network.vonix.isleofberkdeadlockfix.mixin` package,
+  which Mixin refuses to let a mixin reference directly, so the first Skrill retaliation on a
+  live server threw `IllegalClassLoadError` and took the server down. Moved the helper to
+  `network.vonix.isleofberkdeadlockfix.state` and updated `SkrillRetaliationGuardMixin`. Guard
+  behavior is unchanged (first retaliation lands, nested retaliation is skipped).
+
+### Added
+
+- Release validation now rejects any class under `network/vonix/isleofberkdeadlockfix/mixin/`
+  that is not listed in one of the mixin configs, preventing helpers from re-entering the mixin
+  package.
+
 ## [1.2.5] - 2026-12-16
 
 ### Added
@@ -100,6 +117,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial `ADragonBase.isWaterBelow()` `Worker-Main` world-generation deadlock guard for
   Forge 1.18.2.
 
+[1.2.6]: https://github.com/Vonix-Network/isleofberk-deadlockfix/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Vonix-Network/isleofberk-deadlockfix/compare/v1.2.0...v1.2.5
 [1.2.0]: https://github.com/Vonix-Network/isleofberk-deadlockfix/releases/tag/v1.2.0
 [1.1.2]: https://github.com/Vonix-Network/isleofberk-deadlockfix/compare/v1.1.1...v1.1.2

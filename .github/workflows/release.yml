@@ -64,7 +64,16 @@ jobs:
           unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/ForgeHooksMixin.class'
           unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/MobTargetAccessor.class'
           unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/SkrillRetaliationGuardMixin.class'
-          unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/SkrillRetaliationState.class'
+          unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/state/SkrillRetaliationState.class'
+          # Mixin forbids direct references to non-mixin classes inside the mixin package
+          # (IllegalClassLoadError at runtime): every class under .../mixin/ must be listed
+          # in one of the mixin configs, and no helper may live there.
+          for cls in $(unzip -Z1 "$jar" | grep -E '^network/vonix/isleofberkdeadlockfix/mixin/[^/$]+\.class$' | sed -E 's#.*/([^/]+)\.class$#\1#'); do
+            if ! { unzip -p "$jar" isleofberkdeadlockfix.mixins.json | grep -q "\"$cls\"" || unzip -p "$jar" isleofberkdeadlockfix.variant.mixins.json | grep -q "\"$cls\""; }; then
+              echo "ERROR: mixin-package class $cls is not a registered mixin" >&2
+              exit 1
+            fi
+          done
           unzip -Z1 "$jar" | grep -q 'network/vonix/isleofberkdeadlockfix/mixin/AltFollowGoalMixin.class'
           unzip -Z1 "$jar" | grep -q '^isleofberkdeadlockfix.mixins.json$'
           unzip -p "$jar" isleofberkdeadlockfix.mixins.json | grep -q 'SkrillRetaliationGuardMixin'

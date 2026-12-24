@@ -50,7 +50,7 @@ call sites again if Isle of Berk or Variant Loader changes version.
 ## Install and rollback
 
 1. Use Forge 1.18.2 with Java 17 and Isle of Berk 1.2.0.
-2. Put `isleofberk-deadlockfix-1.2.5.jar` in `mods/`.
+2. Put `isleofberk-deadlockfix-1.2.6.jar` in `mods/`.
 3. If running C2ME alongside Isle of Berk, also install `isleofberk-c2me-compat-1.0.0.jar`.
 4. Back up the previous companion jar and confirm startup Mixin application lines.
 
@@ -61,7 +61,7 @@ this companion.
 
 ```bash
 ./gradlew clean build --no-daemon
-# Output: build/libs/isleofberk-deadlockfix-1.2.5.jar
+# Output: build/libs/isleofberk-deadlockfix-1.2.6.jar
 ```
 
 Local validation jars are developer-supplied, gitignored, and never published. The release
@@ -70,7 +70,9 @@ artifact contents, and publishes the GitHub release on tag push.
 
 ## Release status
 
-Published release: **v1.2.5** — adds the Skrill retaliation guard and moves the C2ME worldgen
-guard to `isleofberk-c2me-compat` 1.0.0.
+Published release: **v1.2.6** — fixes the 1.2.5 Skrill guard crash
+(`IllegalClassLoadError` from helper `SkrillRetaliationState` living in the `*.mixin` package);
+the Skrill retaliation guard now loads and runs. 1.2.5 added the guard and moved the C2ME
+worldgen guard to `isleofberk-c2me-compat` 1.0.0.
 
 MIT — see [LICENSE](LICENSE).
